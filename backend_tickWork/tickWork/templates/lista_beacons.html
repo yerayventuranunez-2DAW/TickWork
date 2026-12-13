@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block cabecera %}
+    <h1>Listado de beacons</h1>
+{% endblock %}
+
+{% block contenido %}
+
+    {% for beacon in beacons %}
+
+        <h2>{{ beacon.identificador }}</h2>
+
+        <p>Estado: {{ beacon.get_estado_display }}</p>
+        <p>Activo: {{ beacon.activo|yesno:"Sí,No" }}</p>
+        <p>Fecha de asignación: {{ beacon.fecha_asignacion|default:"Sin asignar" }}</p>
+        <p>Usuario: {{ beacon.idUsuario|default:"Sin asignar" }}</p>
+
+        <a href="{% url 'editar_beacon' beacon.pk %}">Editar</a>
+
+        <hr>
+
+    {% empty %}
+        <p>No hay beacons registrados.</p>
+    {% endfor %}
+
+    <a href="{% url 'crear_beacon' %}">Nuevo beacon</a>
+    <a href="{% url 'index' %}">Volver al inicio</a>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block cabecera %}
+    <h1>Editar Beacon: {{ beacon.identificador }}</h1>
+{% endblock %}
+
+{% block contenido %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {{ formulario.as_p }}
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+    <a href="{% url 'lista_beacons' %}">Volver al listado</a>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block cabecera %}
+    <h1>Eliminar beacons</h1>
+{% endblock %}
+
+{% block contenido %}
+
+    {% for beacon in beacons %}
+
+        <h2>{{ beacon.identificador }}</h2>
+
+        <p>Estado: {{ beacon.get_estado_display }}</p>
+        <p>Activo: {{ beacon.activo|yesno:"Sí,No" }}</p>
+        <p>Fecha de asignación: {{ beacon.fecha_asignacion|default:"Sin asignar" }}</p>
+        <p>Usuario: {{ beacon.idUsuario|default:"Sin asignar" }}</p>
+
+        <form method="post" action="{% url 'eliminar_beacon' beacon.pk %}"
+              onsubmit="return confirm('¿Seguro que quieres eliminar {{ beacon.identificador|escapejs }}?');">
+            {% csrf_token %}
+            <button type="submit">Eliminar</button>
+        </form>
+
+        <hr>
+
+    {% empty %}
+        <p>No hay beacons registrados.</p>
+    {% endfor %}
+
+    <a href="{% url 'index' %}">Volver al inicio</a>
+{% endblock %}

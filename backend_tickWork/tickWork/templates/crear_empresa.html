@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block cabecera %}
+    <h1>Crear Empresa</h1>
+{% endblock %}
+
+{% block contenido %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ formulario.as_p }}
+
+        <button type="submit">Guardar</button>
+    </form>
+    <a href="{% url 'index' %}">Volver al inicio</a>
+{% endblock %}

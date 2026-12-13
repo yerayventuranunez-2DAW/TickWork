@@ -47,7 +47,7 @@ class Usuario(models.Model):
         return check_password(password, self.contrasenia)
 
     def __str__(self):
-        return f"{self.nombre} {self.apellidos}"
+        return f"{self.nombre} {self.apellido1} {self.apellido2} ({self.correo})"
 
 
 class Beacon(models.Model):

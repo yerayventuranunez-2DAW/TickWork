@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block cabecera %}
+    <h1>Listado de empresas</h1>
+{% endblock %}
+
+{% block contenido %}
+
+    {% for empresa in empresas %}
+
+        <h2>{{ empresa.nombre }}</h2>
+
+        <p>CIF: {{ empresa.cif }}</p>
+        <p>Correo: {{ empresa.correo }}</p>
+        <p>Teléfono: {{ empresa.telefono }}</p>
+        <p>Dirección: {{ empresa.direccion }}</p>
+        <p>Fecha de alta: {{ empresa.fecha_alta }}</p>
+
+        <hr>
+
+    {% empty %}
+        <p>No hay empresas registradas.</p>
+    {% endfor %}
+
+    <a href="{% url 'crear_empresa' %}">Nueva empresa</a>
+    <a href="{% url 'index' %}">Volver al inicio</a>
+{% endblock %}
