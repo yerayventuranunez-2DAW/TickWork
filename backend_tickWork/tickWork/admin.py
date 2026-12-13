@@ -1,10 +1,12 @@
 from django.contrib import admin
-from .models import Zona, Usuario, Conserje, Ubicacion, Aviso
+from .models import Empresa, Usuario,Beacon, CentroTrabajo, Antena, Fichaje, Deteccion, Incidencia, Notificacion
 
-# Register your models here.
-
-admin.site.register(Zona)
+admin.site.register(Empresa)
 admin.site.register(Usuario)
-admin.site.register(Conserje)
-admin.site.register(Ubicacion)
-admin.site.register(Aviso)
+admin.site.register(Beacon)
+admin.site.register(CentroTrabajo)
+admin.site.register(Antena)
+admin.site.register(Fichaje)
+admin.site.register(Deteccion)
+admin.site.register(Incidencia)
+admin.site.register(Notificacion)
